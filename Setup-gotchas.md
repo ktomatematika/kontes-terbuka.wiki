@@ -1,0 +1,1 @@
+Here are some things you need to look for when setting up this project.
