@@ -1,0 +1,3 @@
+This document is made when the author did setup for new staging server on July 2025. The purpose of this document is to help anybody who wants to setup new server in the future and also reminder for the author. This document may not be relevant to setup new server the future if the tech stack or version of framework is changed drastically. You can ask any question about this document to the [GPR](https://github.com/gagahpangeran), the original author, via email to <gpr@gagahpangeran.com>.
+
+*WIP*
