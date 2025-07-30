@@ -18,3 +18,33 @@ As of this document written, here is the tech stack of production server.
 As you can see, all of them are very outdated. There is a plan to update all of
 this tech stack to the latest version. But for now, this document will explain
 how to set up a new staging server using newer OS Ubuntu 24.04.
+
+## Prerequisites
+
+- Good knowledge about linux command line.
+- ssh access to the new staging server.
+- ssh access to the production server. (optional, just to check some config
+  file)
+- Good problem solving skill and patience to deal with every strange error that
+  appears.
+
+## Initial Set Up
+
+This document assumes you are using a digital ocean droplet with Ubuntu 24.04 as
+the new staging server. After creating the droplet and successfully login with
+`root` user to the server via ssh, please do the
+[initial server setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu).
+
+Create a new user ktom with sudo privilege. You may create a new user with a
+different username other than ‘ktom’, but it will be easier to follow this
+document if you use ‘ktom’ as the username. After this, you should login via ssh
+with ‘ktom’ user instead of `root` user. The rest of this document will assume
+you are always logged in as `ktom` user.
+
+Lastly, run these two command to install `software-properties-common`.
+
+```bash
+sudo apt update
+sudo apt install software-properties-common
+```
+_WIP_
