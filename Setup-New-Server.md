@@ -72,4 +72,62 @@ successfully installed with this command.
 rvm -v
 ```
 
+## Installing ruby
+
+We will install ruby version 2.5.0. This version is very outdated and still
+using openssl 1.1 as a dependency. Meanwhile Ubuntu 24.04 is already dropping
+openssl 1.1 and using openssl 3.0 instead. So we must compile openssl 1.1
+manually before installing ruby 2.5.0 with rvm.
+
+### Compiling openssl 1.1
+
+Run this command one by one to compile openssl 1.1. If you get dependency issues
+or any error when doing this, please solve it by yourself.
+
+```bash
+mkdir -p $HOME/.local/openssl-1.1
+cd /tmp
+wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
+tar xzf openssl-1.1.1w.tar.gz
+cd openssl-1.1.1w
+./config --prefix=$HOME/.local/openssl-1.1 shared
+make -j$(nproc)
+make install
+```
+
+We successfully compile and install openssl 1.1 in `.local/openssl-1.1`.
+
+### Installing ruby 2.5.0
+
+Install the ruby system package. rvm will use this for compiling the ruby 2.5.0.
+
+```bash
+sudo apt install ruby
+```
+
+Install ruby 2.5.0 using rvm. As always, if you get any error, please solve it
+by yourself.
+
+```bash
+rvm install 2.5.0 --with-openssl-dir=$HOME/.local/openssl-1.1
+```
+
+After that, set ruby 2.5.0 as default.
+
+```bash
+rvm --default use 2.5.0
+```
+
+Verify that you successfully installed ruby 2.5.0.
+
+```bash
+ruby --version
+```
+
+Verify that ruby 2.5.0 is using openssl 1.1.
+
+```bash
+ruby -ropenssl -e 'puts OpenSSL::OPENSSL_VERSION'
+```
+
 _WIP_
