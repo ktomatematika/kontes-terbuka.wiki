@@ -47,4 +47,29 @@ Lastly, run these two command to install `software-properties-common`.
 sudo apt update
 sudo apt install software-properties-common
 ```
+
+## Installing rvm
+
+We will use [rvm](https://github.com/rvm/rvm/) to install ruby. From the
+[rvm docs](https://github.com/rvm/rvm/?tab=readme-ov-file#any-other-operating-system),
+make sure `curl` and `gpg2` is installed and then run this script.
+
+```bash
+curl -sSL https://get.rvm.io | bash -s stable
+```
+
+After that, add these two lines to `.bashrc`.
+
+```bash
+export PATH="$PATH:$HOME/.rvm/bin"
+source /home/ktom/.rvm/scripts/rvm
+```
+
+Then logout and login again to load the rvm binary. You can check that rvm is
+successfully installed with this command.
+
+```bash
+rvm -v
+```
+
 _WIP_
